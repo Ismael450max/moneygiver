@@ -45,6 +45,10 @@ const ChartWrapper = lazy(() => import('../chart/chart-wrapper'));
 const Tutorial = lazy(() => import('../tutorials'));
 const SignalAI = lazy(() => import('../signal-ai'));
 const FreeBots = lazy(() => import('../free-bots'));
+const SignalAI = lazy(() => import('../signal-ai'));
+const FreeBots = lazy(() => import('../free-bots'));
+const TradingSuite = lazy(() => import('../trading-suite'));
+const CashierReports = lazy(() => import('../cashier-reports'));
 
 import RunStrategy from '../dashboard/run-strategy';
 import './main.scss';
@@ -65,8 +69,9 @@ const AppWrapper = observer(() => {
         setWebSocketState,
         setActiveTour,
         setTourDialogVisibility,
-    } = dashboard;
-    const hash = ['dashboard', 'bot_builder', 'chart', 'tutorial', 'signal_ai', 'analysis_tool', 'free_bots', 'bulk_trader'];
+    const hash = ['dashboard', 'bot_builder', 'chart', 'tutorial', 'signal_ai', 'analysis_tool', 'free_bots', 'bulk_trader', 'dtrader', 'trading_view', 'hedging_reports', 'deposit'];
+
+    'analysis_tool', 'free_bots', 'bulk_trader'];
     
     const {
         is_dialog_open,
@@ -509,6 +514,58 @@ const AppWrapper = observer(() => {
                             >
                                 <Suspense fallback={<ChunkLoader message={localize('Loading Bulk Trader...')} />}>
                                     <FreeBots isBulkMode={true} />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedChartLineCaptionRegularIcon height='24px' width='24px' fill='var(--text-general)' />
+                                        <Localize i18n_default_text='DTrader' />
+                                    </>
+                                }
+                                id='id-dtrader'
+                            >
+                                <Suspense fallback={<ChunkLoader message={localize('Loading DTrader...')} />}>
+                                    <TradingSuite view='dtrader' />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedChartLineCaptionRegularIcon height='24px' width='24px' fill='var(--text-general)' />
+                                        <Localize i18n_default_text='TradingView' />
+                                    </>
+                                }
+                                id='id-trading-view'
+                            >
+                                <Suspense fallback={<ChunkLoader message={localize('Loading TradingView...')} />}>
+                                    <TradingSuite view='tradingview' />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedObjectsColumnCaptionRegularIcon height='24px' width='24px' fill='var(--text-general)' />
+                                        <Localize i18n_default_text='Hedging & Reports' />
+                                    </>
+                                }
+                                id='id-hedging-reports'
+                            >
+                                <Suspense fallback={<ChunkLoader message={localize('Loading Reports...')} />}>
+                                    <CashierReports view='hedging' />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedObjectsColumnCaptionRegularIcon height='24px' width='24px' fill='var(--text-general)' />
+                                        <Localize i18n_default_text='Deposit' />
+                                    </>
+                                }
+                                id='id-deposit'
+                            >
+                                <Suspense fallback={<ChunkLoader message={localize('Loading Cashier...')} />}>
+                                    <CashierReports view='deposit' />
                                 </Suspense>
                             </div>
 
