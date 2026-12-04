@@ -41,6 +41,11 @@ import { useDevice } from '@deriv-com/ui';
 import RunPanel from '../../components/run-panel';
 import ChartModal from '../chart/chart-modal';
 import Dashboard from '../dashboard';
+const ChartWrapper = lazy(() => import('../chart/chart-wrapper'));
+const Tutorial = lazy(() => import('../tutorials'));
+const SignalAI = lazy(() => import('../signal-ai'));
+const FreeBots = lazy(() => import('../free-bots'));
+
 import RunStrategy from '../dashboard/run-strategy';
 import './main.scss';
 
@@ -61,7 +66,8 @@ const AppWrapper = observer(() => {
         setActiveTour,
         setTourDialogVisibility,
     } = dashboard;
-    const { dashboard_strategies } = load_modal;
+    const hash = ['dashboard', 'bot_builder', 'chart', 'tutorial', 'signal_ai', 'analysis_tool', 'free_bots', 'bulk_trader'];
+    
     const {
         is_dialog_open,
         is_drawer_open,
@@ -429,6 +435,7 @@ const AppWrapper = observer(() => {
                                 </Suspense>
                             </div>
                             <div
+                        
                                 label={
                                     <>
                                         <LegacyGuide1pxIcon
@@ -452,6 +459,61 @@ const AppWrapper = observer(() => {
                                     </Suspense>
                                 </div>
                             </div>
+                                            <div
+                                label={
+                                    <>
+                                        <LabelPairedChartLineCaptionRegularIcon height='24px' width='24px' fill='var(--text-general)' />
+                                        <Localize i18n_default_text='Signal AI' />
+                                    </>
+                                }
+                                id='id-signal-ai'
+                            >
+                                <Suspense fallback={<ChunkLoader message={localize('Loading Signal AI...')} />}>
+                                    <SignalAI mode='signal' />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedObjectsColumnCaptionRegularIcon height='24px' width='24px' fill='var(--text-general)' />
+                                        <Localize i18n_default_text='Analysis Tool' />
+                                    </>
+                                }
+                                id='id-analysis-tool'
+                            >
+                                <Suspense fallback={<ChunkLoader message={localize('Loading Analysis Tool...')} />}>
+                                    <SignalAI mode='analysis' />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedPuzzlePieceTwoCaptionBoldIcon height='24px' width='24px' fill='var(--text-general)' />
+                                        <Localize i18n_default_text='Free Bots' />
+                                    </>
+                                }
+                                id='id-free-bots'
+                            >
+                                <Suspense fallback={<ChunkLoader message={localize('Loading Free Bots...')} />}>
+                                    <FreeBots isBulkMode={false} />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedObjectsColumnCaptionRegularIcon height='24px' width='24px' fill='var(--text-general)' />
+                                        <Localize i18n_default_text='Bulk Trader' />
+                                    </>
+                                }
+                                id='id-bulk-trader'
+                            >
+                                <Suspense fallback={<ChunkLoader message={localize('Loading Bulk Trader...')} />}>
+                                    <FreeBots isBulkMode={true} />
+                                </Suspense>
+                            </div>
+
+                        
+                    
                         </Tabs>
                         {!isDesktop && right_tab_shadow && <span className='tabs-shadow tabs-shadow--right' />}{' '}
                     </div>
