@@ -30,6 +30,64 @@ const Footer = () => {
     const openLanguageSettingModal = () => showModal('DesktopLanguagesModal');
     return (
         <footer className='app-footer'>
+            {/* Community & Support Links */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginRight: 'auto', paddingLeft: '8px' }}>
+                <a
+                    href='https://wa.me'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    style={{
+                        backgroundColor: '#25D366',
+                        color: '#ffffff',
+                        padding: '3px 10px',
+                        borderRadius: '12px',
+                        fontSize: '1.1rem',
+                        fontWeight: 'bold',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                    }}
+                >
+                    WhatsApp
+                </a>
+                <a
+                    href='https://t.me'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    style={{
+                        backgroundColor: '#229ED9',
+                        color: '#ffffff',
+                        padding: '3px 10px',
+                        borderRadius: '12px',
+                        fontSize: '1.1rem',
+                        fontWeight: 'bold',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                    }}
+                >
+                    Telegram
+                </a>
+                <a
+                    href='https://youtube.com'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    style={{
+                        backgroundColor: '#FF0000',
+                        color: '#ffffff',
+                        padding: '3px 10px',
+                        borderRadius: '12px',
+                        fontSize: '1.1rem',
+                        fontWeight: 'bold',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                    }}
+                >
+                    YouTube
+                </a>
+            </div>
+
             <FullScreen />
             {isAuthorized && <LogoutFooter />}
             {/* [AI] Conditionally render language settings based on brand config */}
