@@ -1,3 +1,4 @@
+
 type TTabsTitle = {
     [key: string]: string | number;
 };
@@ -13,6 +14,10 @@ export const tabs_title: TTabsTitle = Object.freeze({
     ANALYSIS_TOOL: 'Analysis Tool',
     FREE_BOTS: 'Free Bots',
     BULK_TRADER: 'Bulk Trader',
+    DTRADER: 'DTrader',
+    TRADING_VIEW: 'TradingView',
+    HEDGING_REPORTS: 'Hedging & Reports',
+    DEPOSIT: 'Deposit',
 });
 
 export const DBOT_TABS: TDashboardTabIndex = Object.freeze({
@@ -24,6 +29,10 @@ export const DBOT_TABS: TDashboardTabIndex = Object.freeze({
     ANALYSIS_TOOL: 5,
     FREE_BOTS: 6,
     BULK_TRADER: 7,
+    DTRADER: 8,
+    TRADING_VIEW: 9,
+    HEDGING_REPORTS: 10,
+    DEPOSIT: 11,
 });
 
 export const MAX_STRATEGIES = 10;
@@ -37,6 +46,10 @@ export const TAB_IDS = [
     'id-analysis-tool',
     'id-free-bots',
     'id-bulk-trader',
+    'id-dtrader',
+    'id-trading-view',
+    'id-hedging-reports',
+    'id-deposit',
 ];
 
 export const DEBOUNCE_INTERVAL_TIME = 500;
