@@ -268,3 +268,214 @@ const AppWrapper = observer(() => {
         const mainElement = document.querySelector('.main__container');
         if (active_tab === DBOT_TABS.TUTORIAL && !isDesktop) {
             document.body.style.overflow = 'hidden';
+            if (mainElement instanceof HTMLElement) {
+                mainElement.classList.add('no-scroll');
+            }
+        } else {
+            document.body.style.overflow = '';
+            if (mainElement instanceof HTMLElement) {
+                mainElement.classList.remove('no-scroll');
+            }
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [active_tab]);
+
+    React.useEffect(() => {
+        const trashcan_init_id = setTimeout(() => {
+            if (active_tab === BOT_BUILDER && Blockly?.derivWorkspace?.trashcan) {
+                const trashcanY = window.innerHeight - 250;
+                let trashcanX;
+                if (is_drawer_open) {
+                    trashcanX = isDbotRTL() ? 380 : window.innerWidth - 460;
+                } else {
+                    trashcanX = isDbotRTL() ? 20 : window.innerWidth - 100;
+                }
+                Blockly?.derivWorkspace?.trashcan?.setTrashcanPosition(trashcanX, trashcanY);
+            }
+        }, 100);
+
+        return () => {
+            clearTimeout(trashcan_init_id);
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [active_tab, is_drawer_open]);
+
+    useEffect(() => {
+        let timer: ReturnType<typeof setTimeout>;
+        if (dashboard_strategies.length > 0) {
+            timer = setTimeout(() => {
+                updateWorkspaceName();
+            });
+        }
+        return () => {
+            if (timer) clearTimeout(timer);
+        };
+    }, [dashboard_strategies, active_tab]);
+
+    const handleTabChange = React.useCallback(
+        (tab_index: number) => {
+            setActiveTab(tab_index);
+            const el_id = TAB_IDS[tab_index];
+            if (el_id) {
+                const el_tab = document.getElementById(el_id);
+                setTimeout(() => {
+                    el_tab?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+                }, 10);
+            }
+        },
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [active_tab]
+    );
+
+    const handleLoginGeneration = async () => {
+        const oauthUrl = await generateOAuthURL();
+        if (oauthUrl) {
+            window.location.replace(oauthUrl);
+        } else {
+            console.error('Failed to generate OAuth URL');
+        }
+    };
+
+    return (
+        <React.Fragment>
+            <div className='main'>
+                <div
+                    className={classNames('main__container', {
+                        'main__container--active': active_tour && active_tab === DASHBOARD && !isDesktop,
+                    })}
+                >
+                    <div>
+                        {!isDesktop && left_tab_shadow && <span className='tabs-shadow tabs-shadow--left' />}{' '}
+                        <Tabs active_index={active_tab} className='main__tabs' onTabItemClick={handleTabChange} top>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedObjectsColumnCaptionRegularIcon
+                                            height='24px'
+                                            width='24px'
+                                            fill='var(--text-general)'
+                                        />
+                                        <Localize i18n_default_text='Dashboard' />
+                                    </>
+                                }
+                                id='id-dbot-dashboard'
+                            >
+                                <Dashboard handleTabChange={handleTabChange} />
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedPuzzlePieceTwoCaptionBoldIcon
+                                            height='24px'
+                                            width='24px'
+                                            fill='var(--text-general)'
+                                        />
+                                        <Localize i18n_default_text='Bot Builder' />
+                                    </>
+                                }
+                                id='id-bot-builder'
+                            />
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedChartLineCaptionRegularIcon
+                                            height='24px'
+                                            width='24px'
+                                            fill='var(--text-general)'
+                                        />
+                                        <Localize i18n_default_text='Charts' />
+                                    </>
+                                }
+                                id={
+                                    is_chart_modal_visible || is_trading_view_modal_visible
+                                        ? 'id-charts--disabled'
+                                        : 'id-charts'
+                                }
+                            >
+                                <Suspense
+                                    fallback={<ChunkLoader message={localize('Please wait, loading chart...')} />}
+                                >
+                                    <ChartWrapper show_digits_stats={false} />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LegacyGuide1pxIcon
+                                            height='16px'
+                                            width='16px'
+                                            fill='var(--text-general)'
+                                            className='icon-general-fill-g-path'
+                                        />
+                                        <Localize i18n_default_text='Tutorials' />
+                                    </>
+                                }
+                                id='id-tutorials'
+                            >
+                                <div className='tutorials-wrapper'>
+                                    <Suspense
+                                        fallback={
+                                            <ChunkLoader message={localize('Please wait, loading tutorials...')} />
+                                        }
+                                    >
+                                        <Tutorial handleTabChange={handleTabChange} />
+                                    </Suspense>
+                                </div>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedChartLineCaptionRegularIcon
+                                            height='24px'
+                                            width='24px'
+                                            fill='var(--text-general)'
+                                        />
+                                        <Localize i18n_default_text='Signal AI' />
+                                    </>
+                                }
+                                id='id-signal-ai'
+                            >
+                                <Suspense fallback={<ChunkLoader message={localize('Loading Signal AI...')} />}>
+                                    <SignalAI mode='signal' />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedObjectsColumnCaptionRegularIcon
+                                            height='24px'
+                                            width='24px'
+                                            fill='var(--text-general)'
+                                        />
+                                        <Localize i18n_default_text='Analysis Tool' />
+                                    </>
+                                }
+                                id='id-analysis-tool'
+                            >
+                                <Suspense fallback={<ChunkLoader message={localize('Loading Analysis Tool...')} />}>
+                                    <SignalAI mode='analysis' />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedPuzzlePieceTwoCaptionBoldIcon
+                                            height='24px'
+                                            width='24px'
+                                            fill='var(--text-general)'
+                                        />
+                                        <Localize i18n_default_text='Free Bots' />
+                                    </>
+                                }
+                                id='id-free-bots'
+                            >
+                                <Suspense fallback={<ChunkLoader message={localize('Loading Free Bots...')} />}>
+                                    <FreeBots isBulkMode={false} />
+                                </Suspense>
+                            </div>
+                            <div
+                                label={
+                                    <>
+                                        <LabelPairedObjectsColumnCaptionRegularIcon
+                                            height='24px'
+                                            width='24px'
